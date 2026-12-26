@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelLab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col select-none bg-[#F8F8F8] text-[#18181B]">
+
+  <input id="file-input" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden" />
+
+  <!-- Minimal Top Bar -->
+  <header class="h-[48px] shrink-0 px-5 flex items-center justify-between border-b border-[#E8E8E5] bg-[#F8F8F8]">
+    <span class="font-semibold text-[14px] tracking-[-0.01em] text-[#18181B]">PixelLab</span>
+
+    <div class="flex items-center gap-2">
+      <button id="btn-upload" type="button" class="top-btn">Upload</button>
+      <button id="btn-compare" type="button" disabled class="top-btn">Hold to Compare Original</button>
+      <button id="btn-undo" type="button" disabled class="top-btn">Undo</button>
+      <button id="btn-reset" type="button" disabled class="top-btn">Reset</button>
+      <button id="btn-download" type="button" disabled class="top-btn-primary">Download</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex min-h-0 overflow-hidden">
+
+    <!-- Left Grouped Sidebar (240px) -->
+    <aside class="w-[240px] shrink-0 flex flex-col min-h-0 border-r border-[#E8E8E5] bg-[#F8F8F8]">
+      <!-- Grouped Filter List with Inline Sliders -->
+      <div id="filters-list" class="flex-1 overflow-y-auto sidebar-scroll px-2.5 py-3 space-y-3.5"></div>
+
+      <!-- Bottom Sidebar Actions: Add Noise + Keep Step -->
+      <div class="shrink-0 px-2.5 py-3 border-t border-[#E8E8E5] space-y-2">
+        <div id="noise-drawer" class="hidden pb-2 space-y-2">
+          <div class="flex gap-1">
+            <button type="button" data-noise="salt_pepper" class="inline-pill active flex-1">Salt &amp; Pepper</button>
+            <button type="button" data-noise="gaussian" class="inline-pill flex-1">Gaussian</button>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] text-[#71717A]">
+              <span id="noise-label">Amount</span>
+              <span id="noise-val" class="font-mono text-[#18181B]">5%</span>
+            </div>
+            <input id="noise-slider" type="range" min="1" max="30" step="1" value="5" class="clean-slider w-full" />
+          </div>
+          <button id="btn-apply-noise" type="button" disabled class="sidebar-btn-secondary w-full">Apply Noise</button>
+        </div>
+
+        <button id="btn-toggle-noise" type="button" disabled class="sidebar-btn-secondary w-full">Add Noise</button>
+        <button id="btn-keep-step" type="button" disabled class="sidebar-btn-primary w-full">Keep Step</button>
+      </div>
+    </aside>
+
+    <!-- Right Column: Centered Photo + Slim Bottom Pipeline Bar -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-0">
+
+      <!-- Large Centered Image Area -->
+      <main id="canvas-dropzone" class="flex-1 min-h-0 flex items-center justify-center p-8 relative overflow-hidden">
+        <div id="empty-state" class="text-center space-y-3">
+          <p class="text-[14px] text-[#71717A]">Drop a JPG or PNG image here</p>
+          <div class="flex items-center justify-center gap-3">
+            <button id="btn-empty-upload" type="button" class="top-btn-primary">Upload Image</button>
+            <button id="btn-load-sample" type="button" class="text-[12.5px] text-[#71717A] hover:text-[#18181B] underline underline-offset-4">
+              or load sample
+            </button>
+          </div>
+        </div>
+
+        <canvas
+          id="preview-canvas"
+          class="hidden max-w-full max-h-full object-contain cursor-pointer"
+          title="Hold to compare original"
+        ></canvas>
+
+        <div
+          id="toast"
+          class="hidden fixed bottom-14 right-5 bg-[#18181B] text-white text-[12px] px-3 py-2 rounded-[6px] z-30"
+        ></div>
+      </main>
+
+      <!-- Slim Bottom Pipeline Bar -->
+      <footer class="h-[40px] shrink-0 px-4 border-t border-[#E8E8E5] bg-[#F8F8F8] flex items-center justify-between gap-3">
+        <div id="pipeline-bar" class="flex items-center gap-1.5 min-w-0 flex-1 overflow-x-auto pipeline-scroll py-1">
+          <span class="pipe-origin">Original</span>
+        </div>
+        <button id="btn-pipeline-reset" type="button" disabled class="text-[11.5px] text-[#71717A] hover:text-[#18181B] disabled:opacity-35 disabled:cursor-not-allowed shrink-0">
+          Clear
+        </button>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

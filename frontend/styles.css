@@ -1,0 +1,230 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #F8F8F8;
+  color: #18181B;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Top Bar Buttons */
+.top-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #18181B;
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+.top-btn:hover:not(:disabled) {
+  background-color: #ECECE9;
+}
+.top-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.top-btn-primary {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #FFFFFF;
+  background-color: #0F766E;
+  transition: background-color 120ms ease;
+}
+.top-btn-primary:hover:not(:disabled) {
+  background-color: #0D655E;
+}
+.top-btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Sidebar Category Label */
+.category-label {
+  padding: 0 9px 4px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8E8E93;
+}
+
+/* Sidebar Filter Buttons */
+.filter-btn {
+  width: 100%;
+  text-align: left;
+  padding: 5.5px 9px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: #27272A;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+.filter-btn:hover {
+  background-color: #EFEFEC;
+}
+.filter-btn.active {
+  background-color: #E6F4F1;
+  color: #0F766E;
+  font-weight: 500;
+}
+
+/* Inline Controls Revealed Under Active Filter */
+.inline-controls {
+  padding: 6px 9px 10px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inline-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: #71717A;
+  background: #EFEFEC;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+.inline-pill:hover {
+  color: #18181B;
+}
+.inline-pill.active {
+  background-color: #0F766E;
+  color: #FFFFFF;
+}
+
+/* Sidebar Bottom Buttons */
+.sidebar-btn-secondary {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #18181B;
+  background-color: #EFEFEC;
+  transition: background-color 100ms ease;
+}
+.sidebar-btn-secondary:hover:not(:disabled) {
+  background-color: #E5E5E0;
+}
+.sidebar-btn-secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sidebar-btn-primary {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #FFFFFF;
+  background-color: #0F766E;
+  transition: background-color 100ms ease;
+}
+.sidebar-btn-primary:hover:not(:disabled) {
+  background-color: #0D655E;
+}
+.sidebar-btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Clean Range Slider */
+.clean-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: #D4D4CE;
+  outline: none;
+  cursor: pointer;
+}
+.clean-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0F766E;
+  cursor: pointer;
+}
+.clean-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0F766E;
+  border: none;
+  cursor: pointer;
+}
+
+/* Slim Bottom Pipeline Chips */
+.pipe-origin {
+  font-size: 11.5px;
+  color: #71717A;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #EFEFEC;
+  white-space: nowrap;
+}
+
+.pipe-arrow {
+  font-size: 11px;
+  color: #A1A1AA;
+  flex-shrink: 0;
+}
+
+.pipe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #18181B;
+  background: #EFEFEC;
+  padding: 2px 6px 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.pipe-remove {
+  font-size: 13px;
+  line-height: 1;
+  color: #71717A;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+.pipe-remove:hover {
+  color: #DC2626;
+}
+
+/* Dropzone Hover */
+.dropzone-active {
+  outline: 2px dashed #0F766E;
+  outline-offset: -12px;
+}
+
+/* Minimal Scrollbars */
+.sidebar-scroll::-webkit-scrollbar,
+.pipeline-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb,
+.pipeline-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4CE;
+  border-radius: 999px;
+}
+.sidebar-scroll::-webkit-scrollbar-track,
+.pipeline-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
